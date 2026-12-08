@@ -260,7 +260,7 @@ def atomic(p,data,mode):
     checked(p)
     fd,name=tempfile.mkstemp(prefix='.tastedev-',dir=p.parent)
     try:
-        with os.fdopen(fd,'w') as f:f.write(data)
+        with os.fdopen(fd,'wb' if isinstance(data,bytes) else 'w') as f:f.write(data)
         os.chmod(name,mode);os.replace(name,p)
     finally:
         if os.path.exists(name):os.unlink(name)
@@ -334,6 +334,28 @@ with open(lock_path,'a') as lock:
         entries=[entry for entry in choices if (folder/entry).is_file() and not (folder/entry).is_symlink() and os.access(folder/entry,os.X_OK)]
         if not entries:raise RuntimeError('No supported personal executable in published archive')
         return entries[0]
+    launcher=home/('.local/bin/'+command); desktop=home/('.local/share/applications/tastedev-'+product+'-user.desktop')
+    def valid_icon(data):
+        return (24<=len(data)<=2*1024**2 and data[:16]==b'\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR'
+                and all(0<int.from_bytes(data[i:i+4],'big')<=2048 for i in (16,20)))
+    def desktop_icon(folder):
+        if any(c in str(home) for c in '\r\n'):return ''
+        if checked(folder/'icon.png').is_file():return 'Icon='+str(current/'icon.png')+'\n'
+        icon=home/('.local/share/icons/tastedev-'+product+'-user.png')
+        try:
+            checked(icon)
+            if not (icon.is_file() and icon.stat().st_size<=2*1024**2 and valid_icon(icon.read_bytes())):
+                name='soft-type-mark.png' if product=='winm' else 'soft-type-mark-1024.png'
+                url='https://tastedev.net/products/'+product+'/'+name
+                download=work/'desktop-icon.png'
+                subprocess.run(['curl','--fail','--silent','--show-error','--proto','=https','--tlsv1.2','--max-time','15','--max-filesize','2097152','--output',str(download),url],check=True,stdin=subprocess.DEVNULL)
+                if download.stat().st_size>2*1024**2:return ''
+                data=download.read_bytes()
+                if not valid_icon(data):return ''
+                directory(icon.parent);atomic(icon,data,0o600)
+            return 'Icon='+str(icon)+'\n'
+        except (OSError,RuntimeError,subprocess.CalledProcessError):
+            return ''
     if old:
         receipt=json.loads(checked(old/'receipt.json').read_text())
         prev=receipt['version']
@@ -348,8 +370,12 @@ with open(lock_path,'a') as lock:
                 app=old/'tasteremote.AppImage' if product=='remote' else old/(product+'.AppImage')
                 if digest(app)!=sha:raise RuntimeError('Installed AppImage changed')
                 app.chmod(0o700)
+            if checked(desktop).is_file():
+                text=desktop.read_text()
+                if '# TASTEDEV personal installer\n' in text and not re.search(r'^Icon=.+$',text,re.M):
+                    icon_line=desktop_icon(old)
+                    if icon_line:atomic(desktop,text.rstrip('\n')+'\n'+icon_line,0o600)
             print('Personal '+brand+' '+version+' is up to date.');sys.exit(0)
-    launcher=home/('.local/bin/'+command); desktop=home/('.local/share/applications/tastedev-'+product+'-user.desktop')
     for p in [launcher,desktop]:
         checked(p)
         if p.exists() and 'TASTEDEV personal installer' not in p.read_text():raise RuntimeError('Preserving unmanaged file: '+str(p))
@@ -439,8 +465,7 @@ with open(lock_path,'a') as lock:
     # Wrappers always point to current, so installing them does not run/replace an app.
     atomic(launcher,wrapper,0o700)
     escaped=str(launcher).replace('\\','\\\\').replace('"','\\"').replace('`','\\`').replace('$','\\$').replace('%','%%')
-    icon=current/'icon.png'
-    icon_line='Icon='+str(icon)+'\n' if (destination/'icon.png').is_file() and not any(c in str(icon) for c in '\r\n') else ''
+    icon_line=desktop_icon(destination)
     wm_class='' if archive_product else 'StartupWMClass=com.gxsoft.tastedev.'+product+'\n'
     atomic(desktop,'[Desktop Entry]\n# TASTEDEV personal installer\nType=Application\nName='+brand+'\nExec="'+escaped+'"\n'+icon_line+wm_class+'Terminal='+('true' if product in ('geo','mail') else 'false')+'\nCategories=Utility;\n',0o600)
     next_link=root/('.current-'+uuid.uuid4().hex)
