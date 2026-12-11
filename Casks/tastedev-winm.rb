@@ -1,9 +1,9 @@
 # Generated from an existing public DMG; do not edit hashes manually.
 cask "tastedev-winm" do
-  version "0.1.26"
-  sha256 "7734678b2aa54dd3a25be99148af3066aa8f0d42bd4e24857f8fbe5dc28f6ba0"
+  version "0.1.27"
+  sha256 "90f4f2a0892668bc31261a1eb6d45585e779221132f5495d965ad236a225a3a2"
 
-  url "https://github.com/whitecalvin/tastedev-releases/releases/download/winm-v0.1.26/tastedev-winm-0.1.26-macos-arm64.dmg"
+  url "https://github.com/whitecalvin/tastedev-releases/releases/download/winm-v0.1.27/tastedev-winm-0.1.27-macos-arm64.dmg"
   name "TASTEWINM"
   desc "TASTEWINM desktop application"
   homepage "https://tastedev.net/products/winm"
