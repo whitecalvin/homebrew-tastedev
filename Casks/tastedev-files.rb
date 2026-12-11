@@ -1,9 +1,9 @@
 # Generated from an existing public DMG; do not edit hashes manually.
 cask "tastedev-files" do
-  version "0.3.17"
-  sha256 "76b6c7bd3252aee36f06b129ad4f6e22fbf2863b4e11632dfd1b2a5eb5c9c3b3"
+  version "0.3.18"
+  sha256 "b4822908e0d209f39f82e09bc573dca442814f1476e2fb73cd3afd66f9398284"
 
-  url "https://github.com/whitecalvin/tastedev-releases/releases/download/files-v0.3.17/tastedev-files-0.3.17-macos-arm64.dmg"
+  url "https://github.com/whitecalvin/tastedev-releases/releases/download/files-v0.3.18/tastedev-files-0.3.18-macos-arm64.dmg"
   name "TASTEFILES"
   desc "TASTEFILES desktop application"
   homepage "https://tastedev.net/products/files"
