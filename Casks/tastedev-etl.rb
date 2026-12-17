@@ -1,9 +1,9 @@
 # Generated from an existing public DMG; do not edit hashes manually.
 cask "tastedev-etl" do
-  version "0.2.33"
-  sha256 "40913ea143f337fef2c43e03fa71ca2de3a01519cb73fb71e124068bdac1a417"
+  version "0.2.36"
+  sha256 "ebf9d3502370f6ba67602dadb1c6ab180d9b5fd025cf98b7203142615eee312e"
 
-  url "https://github.com/whitecalvin/tastedev-releases/releases/download/etl-v0.2.33/tastedev-etl-0.2.33-macos-arm64.dmg"
+  url "https://github.com/whitecalvin/tastedev-releases/releases/download/etl-v0.2.36/tastedev-etl-0.2.36-macos-arm64.dmg"
   name "TASTEETL"
   desc "TASTEETL desktop application"
   homepage "https://tastedev.net/products/etl"
