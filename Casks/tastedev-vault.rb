@@ -1,9 +1,9 @@
 # Generated from an existing public DMG; do not edit hashes manually.
 cask "tastedev-vault" do
-  version "0.1.24"
-  sha256 "cbf69daf0989e8c32c7cee19685263b3dceabc25f4a87557371f52842e32cc6f"
+  version "0.1.26"
+  sha256 "18ee4c18be86c7185d1a7045d723785324fe0323d878956dcad1673c8eaa00ec"
 
-  url "https://github.com/whitecalvin/tastedev-releases/releases/download/vault-v0.1.24/tastedev-vault-0.1.24-macos-arm64.dmg"
+  url "https://github.com/whitecalvin/tastedev-releases/releases/download/vault-v0.1.26/tastedev-vault-0.1.26-macos-arm64.dmg"
   name "TASTEVAULT"
   desc "TASTEVAULT desktop application"
   homepage "https://tastedev.net/products/vault"
