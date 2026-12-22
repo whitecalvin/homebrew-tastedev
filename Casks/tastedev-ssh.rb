@@ -1,9 +1,9 @@
 # Generated from an existing public DMG; do not edit hashes manually.
 cask "tastedev-ssh" do
-  version "0.3.45"
-  sha256 "753309b29ffac5b4106964beefdb0e3e2b288ec96e68bc151e817f96db8d149b"
+  version "0.3.46"
+  sha256 "bb7ab75de60572361b3969c84112a4415b31cad89d1b0d2e120e19f7979d5717"
 
-  url "https://github.com/whitecalvin/tastedev-releases/releases/download/ssh-v0.3.45/tastedev-ssh-0.3.45-macos-arm64.dmg"
+  url "https://github.com/whitecalvin/tastedev-releases/releases/download/ssh-v0.3.46/tastedev-ssh-0.3.46-macos-arm64.dmg"
   name "TASTESSH"
   desc "TASTESSH desktop application"
   homepage "https://tastedev.net/products/ssh"
