@@ -1,9 +1,9 @@
 # Generated from an existing public DMG; do not edit hashes manually.
 cask "tastedev-zip" do
-  version "0.2.59"
-  sha256 "e649de78493426231e2df66a1e82308a781ae80721d960ea7ca6c83dbfeedcd5"
+  version "0.2.60"
+  sha256 "6624271a465802145751faa40bf7cd9bf59e599611f49990d91c75ab01693384"
 
-  url "https://github.com/whitecalvin/tastedev-releases/releases/download/zip-v0.2.59/tastedev-zip-0.2.59-macos-arm64.dmg"
+  url "https://github.com/whitecalvin/tastedev-releases/releases/download/zip-v0.2.60/tastedev-zip-0.2.60-macos-arm64.dmg"
   name "TASTEZIP"
   desc "TASTEZIP desktop application"
   homepage "https://tastedev.net/products/zip"
