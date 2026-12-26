@@ -1,9 +1,9 @@
 # Generated from an existing public DMG; do not edit hashes manually.
 cask "tastedev-stock" do
-  version "0.1.37"
-  sha256 "effd6b21565ba6780ce623bd7f3f10c415d9b88450d59b54acc0f431f39317b1"
+  version "0.1.38"
+  sha256 "309b8bdb6474cef7e9adfaea73234f034243dd9e0826170db304e3a52310a2e7"
 
-  url "https://github.com/whitecalvin/tastedev-releases/releases/download/stock-v0.1.37/tastedev-stock-0.1.37-macos-arm64.dmg"
+  url "https://github.com/whitecalvin/tastedev-releases/releases/download/stock-v0.1.38/tastedev-stock-0.1.38-macos-arm64.dmg"
   name "TASTESTOCK"
   desc "TASTESTOCK desktop application"
   homepage "https://tastedev.net/products/stock"
