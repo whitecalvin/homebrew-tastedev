@@ -1,9 +1,9 @@
 # Generated from an existing public DMG; do not edit hashes manually.
 cask "tastedev-cad" do
-  version "0.3.22"
-  sha256 "4b34329a9f2eed54e37caae76444e54e05b407fe04bd7535183eebe60856c7d6"
+  version "0.3.23"
+  sha256 "8b7efcb3cb61ef0b7d7370f072f1b87e984e89832709e230d164c1a73eec7d28"
 
-  url "https://github.com/whitecalvin/tastedev-releases/releases/download/cad-v0.3.22/tastedev-cad-0.3.22-macos-arm64.dmg"
+  url "https://github.com/whitecalvin/tastedev-releases/releases/download/cad-v0.3.23/tastedev-cad-0.3.23-macos-arm64.dmg"
   name "TASTECAD"
   desc "TASTECAD desktop application"
   homepage "https://tastedev.net/products/cad"
