@@ -1,9 +1,9 @@
 # Generated from an existing public DMG; do not edit hashes manually.
 cask "tastedev-remote" do
-  version "0.3.73"
-  sha256 "7005f22ca4cfa16898945b15ccc8dc62ebff8f3d0cff59c3473a7a2979e9033b"
+  version "0.3.74"
+  sha256 "1394a0ca42fe91e202678263dbf4347b2003f2319693a6d2c6d975145bece84d"
 
-  url "https://github.com/whitecalvin/tastedev-releases/releases/download/remote-v0.3.73/tastedev-remote-0.3.73-macos-arm64.dmg"
+  url "https://github.com/whitecalvin/tastedev-releases/releases/download/remote-v0.3.74/tastedev-remote-0.3.74-macos-arm64.dmg"
   name "TASTEREMOTE"
   desc "TASTEREMOTE desktop application"
   homepage "https://tastedev.net/products/remote"
