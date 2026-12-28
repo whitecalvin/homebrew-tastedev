@@ -1,9 +1,9 @@
 # Generated from an existing public DMG; do not edit hashes manually.
 cask "tastedev-ftp" do
-  version "0.3.37"
-  sha256 "3299560024de0f693637b89a7799cb8e906c5123f9c2ac7f02c10f9a4130ce67"
+  version "0.3.38"
+  sha256 "bf9d3db9f239cacb60791bfb231c24b78eb2321ee2316ac8f887be19e3da3a7a"
 
-  url "https://github.com/whitecalvin/tastedev-releases/releases/download/ftp-v0.3.37/tastedev-ftp-0.3.37-macos-arm64.dmg"
+  url "https://github.com/whitecalvin/tastedev-releases/releases/download/ftp-v0.3.38/tastedev-ftp-0.3.38-macos-arm64.dmg"
   name "TASTEFTP"
   desc "TASTEFTP desktop application"
   homepage "https://tastedev.net/products/ftp"
