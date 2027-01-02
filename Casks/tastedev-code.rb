@@ -1,9 +1,9 @@
 # Generated from an existing public DMG; do not edit hashes manually.
 cask "tastedev-code" do
-  version "0.2.55"
-  sha256 "6a48777bfe86267e472c4f912fe3bf032053079e5dd3f41192fd938846f281d1"
+  version "0.2.56"
+  sha256 "507cda63f2bc18a5eda863a631043ded678ba1e1c613320435f15d99c610d8bf"
 
-  url "https://github.com/whitecalvin/tastedev-releases/releases/download/code-v0.2.55/tastedev-code-0.2.55-macos-arm64.dmg"
+  url "https://github.com/whitecalvin/tastedev-releases/releases/download/code-v0.2.56/tastedev-code-0.2.56-macos-arm64.dmg"
   name "TASTECODE"
   desc "TASTECODE desktop application"
   homepage "https://tastedev.net/products/code"
